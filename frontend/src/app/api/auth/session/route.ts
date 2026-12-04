@@ -42,10 +42,13 @@ export async function POST(request: NextRequest) {
 
         // Set the HttpOnly cookie in the browser
         const expiresIn = 1000 * 60 * 60 * 24 * 14; // 14 days
+        const isHttps =
+            request.nextUrl.protocol === 'https:' ||
+            request.headers.get('x-forwarded-proto') === 'https';
         cookies().set('session', sessionCookie, {
             maxAge: expiresIn / 1000, // maxAge in Next.js cookies is in seconds
             httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
+            secure: isHttps,
             path: '/',
             sameSite: 'lax',
         });

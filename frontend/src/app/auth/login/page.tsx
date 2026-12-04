@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, Suspense } from 'react';
+import React, { useEffect, useState, useRef, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { auth } from '@/lib/firebase';
 import Link from 'next/link';
@@ -12,29 +12,58 @@ import { Input } from '@/components/ui/Input';
 function LoginForm() {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const redirectPath = searchParams.get('redirect');
+    const rawRedirect = searchParams.get('redirect');
+    const redirectPath =
+        rawRedirect &&
+        rawRedirect.startsWith('/') &&
+        !rawRedirect.startsWith('//') &&
+        !rawRedirect.startsWith('/auth/login')
+            ? rawRedirect
+            : null;
     const { signIn, user, initialized } = useAuthStore();
     const [formData, setFormData] = useState({ email: '', password: '' });
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const hasAttemptedSync = useRef(false);
 
     // ─── Session Repair & Auto-Redirect ───────────────────────────
     // If the user is already logged in to Firebase, we need to ensure 
     // the Server-side session cookie is also valid before redirecting.
     useEffect(() => {
-        if (!user || loading || !initialized) return;
+        if (!user || loading || !initialized || hasAttemptedSync.current) return;
+        hasAttemptedSync.current = true;
 
         const syncAndRedirect = async () => {
             try {
                 setLoading(true);
                 // Sync session cookie with backend
                 const idToken = await auth.currentUser?.getIdToken(true);
-                if (idToken) {
-                    await fetch('/api/auth/session', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ idToken }),
-                    });
+                if (!idToken) {
+                    setLoading(false);
+                    return;
+                }
+
+                const response = await fetch('/api/auth/session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ idToken }),
+                });
+
+                if (!response.ok) {
+                    // Do NOT redirect if session cookie creation failed — doing so causes
+                    // an infinite redirect loop with Next.js middleware.
+                    let errorMsg = 'Your session has expired. Please sign in again to continue.';
+                    try {
+                        const data = await response.json();
+                        if (response.status !== 401 && data?.error) {
+                            errorMsg = data.error;
+                        }
+                    } catch {
+                        // ignore JSON parse errors
+                    }
+                    setError(errorMsg);
+                    setLoading(false);
+                    return;
                 }
 
                 // Now safe to redirect

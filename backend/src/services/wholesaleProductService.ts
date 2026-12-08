@@ -67,7 +67,7 @@ export const createWholesaleProduct = async (
 
 /**
  * Update wholesale product
- * Prevents price changes on locked products (accounting integrity)
+ * Past orders already store price/HSN snapshots, so price updates are safe anytime.
  */
 export const updateWholesaleProduct = async (
     id: string,
@@ -84,16 +84,6 @@ export const updateWholesaleProduct = async (
     // Prevent admin form updates from accidentally overwriting live reservations
     if ('reservedBundles' in updates) {
         delete updates.reservedBundles;
-    }
-
-    // Accounting lock enforcement
-    if (product.isLocked && updates.bundlePrice !== undefined) {
-        if (updates.bundlePrice !== product.bundlePrice) {
-            throw new AppError(
-                'Cannot change price of locked product. Please create a new product for price changes.',
-                403
-            );
-        }
     }
 
     // Validate bundle composition if being updated
@@ -254,14 +244,21 @@ export const getAllWholesaleProducts = async (): Promise<WholesaleProduct[]> => 
 
 /**
  * Delete wholesale product
- * Only allowed if product is not locked
+ * Blocked if there are active checkout reservations or existing order history
  */
 export const deleteWholesaleProduct = async (id: string): Promise<void> => {
     const product = await getWholesaleProductById(id);
 
+    if ((product.reservedBundles || 0) > 0) {
+        throw new AppError(
+            'Cannot delete product while customers have pending orders/reservations for it.',
+            409
+        );
+    }
+
     if (product.isLocked) {
         throw new AppError(
-            'Cannot delete locked product. Product has been used in orders.',
+            'Cannot delete product with existing order history.',
             403
         );
     }

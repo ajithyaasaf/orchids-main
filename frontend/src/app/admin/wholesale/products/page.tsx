@@ -243,12 +243,15 @@ function AdminProductListContent() {
                                     </td>
                                     <td className="px-6 py-4">
                                         {product.isLocked ? (
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-50 text-yellow-800 border border-yellow-100">
-                                                🔒 Locked
+                                            <span
+                                                title="Editable anytime; cannot be deleted because orders exist"
+                                                className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-100"
+                                            >
+                                                Has Orders
                                             </span>
                                         ) : (
                                             <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-800 border border-green-100">
-                                                ✓ Unlocked
+                                                ✓ No Orders
                                             </span>
                                         )}
                                     </td>
@@ -264,7 +267,7 @@ function AdminProductListContent() {
                                             >
                                                 Edit
                                             </button>
-                                            {!product.isLocked && (
+                                            {!product.isLocked && (product.reservedBundles ?? 0) === 0 && (
                                                 <button
                                                     onClick={() =>
                                                         handleDelete(product.id, product.title)

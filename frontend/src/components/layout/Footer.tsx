@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Facebook, Instagram, Twitter, Mail } from 'lucide-react';
 import { PaymentMethods } from '@/components/ui/PaymentMethods';
 
@@ -12,7 +13,15 @@ export const Footer: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     {/* Brand */}
                     <div>
-                        <h3 className="text-white text-xl font-bold mb-4">ORCHID</h3>
+                        <Link href="/" className="inline-block mb-4">
+                            <Image
+                                src="/images/Footer Logo.png"
+                                alt="ORCHID Wholesale Clothing"
+                                width={220}
+                                height={64}
+                                className="h-14 w-auto object-contain"
+                            />
+                        </Link>
                         <p className="text-sm mb-3">
                             Leading manufacturer and wholesale clothing supplier from Tirupur. Premium baby wear, kids clothing, and women's apparel at factory-direct prices.
                         </p>
@@ -82,8 +91,19 @@ export const Footer: React.FC = () => {
                     <PaymentMethods />
                 </div>
 
-                <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
+                <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm space-y-1">
                     <p>&copy; {currentYear} ORCHID Wholesale Clothing. All rights reserved.</p>
+                    <p className="text-gray-400">
+                        Designed and developed by{' '}
+                        <a
+                            href="https://portfolio-aji.netlify.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-primary hover:underline font-medium"
+                        >
+                            Ajith
+                        </a>
+                    </p>
                 </div>
             </div>
         </footer>

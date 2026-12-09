@@ -135,7 +135,7 @@ function LoginForm() {
                 <div className="text-center mb-8">
                     <div className="relative w-64 h-20 mx-auto mb-4">
                         <Image
-                            src="/images/logo.png"
+                            src="/images/New Logo.png"
                             alt="ORCHID Wholesale"
                             fill
                             className="object-contain"

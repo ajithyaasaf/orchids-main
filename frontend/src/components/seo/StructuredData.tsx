@@ -24,7 +24,7 @@ export function OrganizationSchema() {
         name: 'ORCHID Wholesale Clothing',
         description: 'Wholesale clothing supplier specializing in baby wear, kids clothing, and women\'s apparel from Tirupur, Tamil Nadu',
         url: siteUrl,
-        logo: `${siteUrl}/logo.png`,
+        logo: `${siteUrl}/images/New Logo.png`,
         address: {
             '@type': 'PostalAddress',
             streetAddress: 'no.3(1)2A, Sivarajan compound, appachi Nagar extension, 2nd Street, Kongu main road',

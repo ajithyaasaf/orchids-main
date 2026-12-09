@@ -204,13 +204,13 @@ export const Header: React.FC = () => {
                 <div className="flex items-center justify-between h-20">
                     {/* LOGO */}
                     <Link href="/" className="flex items-center gap-2 relative z-10">
-                        <div className="relative w-40 h-10 md:w-56 md:h-16 transition-all duration-300">
+                        <div className="relative w-52 h-14 md:w-72 md:h-20 transition-all duration-300">
                             <Image
-                                src="/images/logo.png"
+                                src="/images/New Logo.png"
                                 alt="ORCHID Wholesale Clothing - Tirupur"
                                 fill
                                 className="object-contain object-left"
-                                sizes="(max-width: 768px) 160px, 224px"
+                                sizes="(max-width: 768px) 208px, 288px"
                                 priority
                             />
                         </div>

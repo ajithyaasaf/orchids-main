@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useCartStore } from '@/store/wholesaleCartStore';
 import { useAuthStore } from '@/store/authStore';
-import { ShoppingCart, User, Search, Menu, LogOut, ChevronDown } from 'lucide-react';
+import { ShoppingCart, User, Search, Menu, X, LogOut, ChevronDown } from 'lucide-react';
 import { PRODUCT_CATEGORIES, slugToTag } from '@orchids/shared';
 import { wholesaleProductsApi } from '@/lib/api/wholesaleApi';
 
@@ -364,11 +364,11 @@ export const Header: React.FC = () => {
                         {/* Mobile Menu Toggle */}
                         <button
                             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                            className="md:hidden text-slate-900"
+                            className="md:hidden text-slate-900 p-1.5 rounded-lg hover:bg-gray-100 focus:outline-none transition-colors"
                             aria-label="Toggle mobile menu"
                             aria-expanded={mobileMenuOpen}
                         >
-                            <Menu className="w-6 h-6" />
+                            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                         </button>
                     </div>
                 </div>
@@ -379,7 +379,8 @@ export const Header: React.FC = () => {
                 <MobileMenu
                     user={user}
                     isMounted={isMounted}
-                    navItems={mobileNavItems}
+                    categories={navigation}
+                    onLogout={handleLogout}
                     onClose={closeMobileMenu}
                 />
             )}
@@ -466,43 +467,157 @@ const UserDropdown: React.FC<UserDropdownProps> = ({ user, onLogout }) => (
 interface MobileMenuProps {
     user: { email: string | null; role: string } | null;
     isMounted: boolean;
-    navItems: { name: string; href: string }[];
+    categories: NavCategory[];
+    onLogout: () => void;
     onClose: () => void;
 }
 
-const MobileMenu: React.FC<MobileMenuProps> = ({ user, isMounted, navItems, onClose }) => (
-    <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl z-50">
-        <nav className="container-custom py-6 flex flex-col space-y-2" aria-label="Mobile navigation">
-            {navItems.map((link) => (
-                <Link
-                    key={link.name}
-                    href={link.href}
-                    className="text-lg font-medium text-slate-900 hover:text-primary transition-colors px-4 py-3 hover:bg-gray-50 rounded-lg"
-                    onClick={onClose}
-                >
-                    {link.name}
-                </Link>
-            ))}
+const MobileMenu: React.FC<MobileMenuProps> = ({ user, isMounted, categories, onLogout, onClose }) => {
+    const [expandedCategory, setExpandedCategory] = React.useState<string | null>(null);
 
-            {isMounted && user?.role === 'superadmin' && (
-                <Link
-                    href="/admin"
-                    className="text-lg font-semibold text-purple-600 px-4 py-3 hover:bg-purple-50 rounded-lg"
-                    onClick={onClose}
-                >
-                    Superadmin Panel
-                </Link>
-            )}
+    const toggleCategory = (id: string) => {
+        setExpandedCategory((prev) => (prev === id ? null : id));
+    };
 
-            {isMounted && user?.role === 'admin' && (
+    const isStaffOrAdmin =
+        user?.role === 'superadmin' || user?.role === 'admin' || user?.role === 'staff';
+
+    return (
+        <div className="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-2xl z-50 max-h-[calc(100vh-5rem)] overflow-y-auto">
+            <nav className="container-custom py-4 flex flex-col gap-1" aria-label="Mobile navigation">
                 <Link
-                    href="/admin"
-                    className="text-lg font-semibold text-primary px-4 py-3 hover:bg-primary-light rounded-lg"
+                    href="/"
+                    className="text-base font-semibold text-slate-900 hover:text-primary px-3 py-2.5 hover:bg-gray-50 rounded-xl transition-colors"
                     onClick={onClose}
                 >
-                    Admin Dashboard
+                    Home
                 </Link>
-            )}
-        </nav>
-    </div>
-);
+
+                {/* Expandable Category Accordions */}
+                {categories.map((cat) => {
+                    const isOpen = expandedCategory === cat.id;
+                    const allSubItems = cat.sections.flatMap((s) => s.items);
+                    const thumbSrc = MEGA_MENU_IMAGES[cat.id];
+
+                    return (
+                        <div key={cat.id} className="rounded-xl overflow-hidden">
+                            <button
+                                type="button"
+                                onClick={() => toggleCategory(cat.id)}
+                                className="w-full flex items-center justify-between px-3 py-2.5 text-left hover:bg-gray-50 rounded-xl transition-colors"
+                                aria-expanded={isOpen}
+                            >
+                                <div className="flex items-center gap-3">
+                                    {thumbSrc && (
+                                        <div className="relative w-9 h-9 rounded-full overflow-hidden border border-gray-200 flex-shrink-0">
+                                            <Image
+                                                src={thumbSrc}
+                                                alt={cat.name}
+                                                width={36}
+                                                height={36}
+                                                className="w-full h-full object-cover"
+                                            />
+                                        </div>
+                                    )}
+                                    <span className="text-base font-semibold text-slate-900">{cat.name}</span>
+                                </div>
+                                <ChevronDown
+                                    className={`w-4 h-4 text-slate-500 transition-transform duration-200 ${
+                                        isOpen ? 'rotate-180 text-primary' : ''
+                                    }`}
+                                />
+                            </button>
+
+                            {isOpen && (
+                                <div className="pl-14 pr-3 pb-2 pt-1 flex flex-col gap-1 bg-gray-50/60 rounded-b-xl">
+                                    <Link
+                                        href={cat.href}
+                                        className="text-sm font-semibold text-primary py-1.5"
+                                        onClick={onClose}
+                                    >
+                                        View all {cat.name} →
+                                    </Link>
+                                    {allSubItems.map((sub) => (
+                                        <Link
+                                            key={sub.href}
+                                            href={sub.href}
+                                            className="text-sm text-slate-600 hover:text-primary py-1.5 transition-colors"
+                                            onClick={onClose}
+                                        >
+                                            {sub.label}
+                                        </Link>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    );
+                })}
+
+                <Link
+                    href="/products"
+                    className="text-base font-semibold text-slate-900 hover:text-primary px-3 py-2.5 hover:bg-gray-50 rounded-xl transition-colors"
+                    onClick={onClose}
+                >
+                    All Products
+                </Link>
+
+                {/* Account & Quick Actions */}
+                <div className="mt-3 pt-3 border-t border-gray-100">
+                    {isMounted && user ? (
+                        <div className="space-y-1">
+                            <div className="px-3 py-1.5">
+                                <p className="text-xs font-medium text-slate-500 truncate">{user.email}</p>
+                            </div>
+
+                            {isStaffOrAdmin && (
+                                <Link
+                                    href="/admin"
+                                    className="block px-3 py-2.5 text-sm font-semibold text-primary bg-primary/5 hover:bg-primary/10 rounded-xl"
+                                    onClick={onClose}
+                                >
+                                    Admin Dashboard
+                                </Link>
+                            )}
+
+                            <Link
+                                href="/profile"
+                                className="block px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-gray-50 rounded-xl"
+                                onClick={onClose}
+                            >
+                                My Profile &amp; Orders
+                            </Link>
+
+                            <button
+                                onClick={() => {
+                                    onLogout();
+                                    onClose();
+                                }}
+                                className="w-full text-left px-3 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl flex items-center gap-2"
+                            >
+                                <LogOut className="w-4 h-4" />
+                                <span>Logout</span>
+                            </button>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-2 gap-2 px-1 pt-1">
+                            <Link
+                                href="/auth/login"
+                                className="text-center py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-semibold text-slate-800 hover:bg-gray-50"
+                                onClick={onClose}
+                            >
+                                Sign In
+                            </Link>
+                            <Link
+                                href="/auth/register"
+                                className="text-center py-2.5 px-4 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary-dark"
+                                onClick={onClose}
+                            >
+                                Sign Up
+                            </Link>
+                        </div>
+                    )}
+                </div>
+            </nav>
+        </div>
+    );
+};

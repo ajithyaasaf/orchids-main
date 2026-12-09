@@ -1,4 +1,5 @@
 import React from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { wholesaleProductsApi } from '@/lib/api/wholesaleApi';
@@ -21,6 +22,17 @@ import { NewsletterCta } from '@/components/home/NewsletterCta';
  * ORCHID Wholesale Clothing - Premium Homepage
  * Server-side rendered for SEO with wholesale product catalog
  */
+
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+    title: 'ORCHID HUB | Best Wholesale Clothing Shop & Garments Supplier in Tirupur',
+    description:
+        'Factory-direct wholesale clothing supplier in Tirupur (Tiruppur), Tamil Nadu. Shop newborn bundles (3M-18M), boys & girls co-ords (1Y-7Y), frocks (1Y-10Y), women\'s & men\'s apparel with GST invoices.',
+    alternates: {
+        canonical: '/',
+    },
+};
 
 export default async function HomePage() {
     // Fetch wholesale products on server for SEO
@@ -81,6 +93,18 @@ export default async function HomePage() {
                                 sizes="100vw"
                             />
                         </div>
+                    </div>
+                </section>
+
+                {/* SEO Semantic H1 Intro Strip */}
+                <section className="bg-white border-b border-gray-100 py-5 px-4 text-center">
+                    <div className="container-custom max-w-4xl mx-auto">
+                        <h1 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-text-primary tracking-tight">
+                            Tirupur&apos;s Factory-Direct Wholesale Clothing Store
+                        </h1>
+                        <p className="text-xs sm:text-sm text-text-secondary mt-1.5">
+                            Direct B2B garment supplier in Tiruppur — Newborn (3M–18M), Boys &amp; Girls Co-ords (1Y–7Y), Frocks (1Y–10Y), Women&apos;s &amp; Men&apos;s bundles with 5% GST Input Credit.
+                        </p>
                     </div>
                 </section>
 

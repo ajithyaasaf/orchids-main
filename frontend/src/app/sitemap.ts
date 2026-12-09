@@ -10,10 +10,12 @@ import { PRODUCT_CATEGORIES } from '@orchids/shared';
 
 import { logger } from '@/lib/logger';
 
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
-    // Static routes (always present)
+    // Static routes (only existing indexable pages)
     const staticRoutes: MetadataRoute.Sitemap = [
         {
             url: baseUrl,
@@ -22,17 +24,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             priority: 1,
         },
         {
-            url: `${baseUrl}/wholesale`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        {
             url: `${baseUrl}/products`,
             lastModified: new Date(),
             changeFrequency: 'daily',
             priority: 0.9,
-        }
+        },
     ];
 
     // Dynamic product category routes

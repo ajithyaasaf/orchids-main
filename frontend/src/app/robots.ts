@@ -17,6 +17,8 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: [
                     '/admin/',              // Admin panel - private
                     '/auth/',               // Auth pages - no SEO value
+                    '/profile/',            // User profile - private
+                    '/orders/',             // Order tracking - private
                     '/wholesale/checkout/', // Checkout - private
                     '/wholesale/cart/',     // Cart - private
                     '/api/',                // API routes - not indexable

@@ -1,5 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { PRODUCT_CATEGORIES } from '@orchids/shared';
 import { wholesaleProductsApi } from '@/lib/api/wholesaleApi';
 import { Breadcrumbs } from '@/components/seo/StructuredData';
 import { WholesaleProductCard } from '@/components/products/WholesaleProductCard';
@@ -13,16 +14,39 @@ import { ProductsClientWrapper } from './ProductsClientWrapper';
  * Server-side rendered product catalog with sidebar filtering
  */
 
-export const metadata: Metadata = {
-    title: 'Wholesale Clothing Products',
-    description: 'Browse our complete selection of wholesale clothing bundles. Baby wear, kids clothing, women\'s apparel from Tirupur. Bundle pricing for bulk orders.',
-};
-
 interface ProductsPageProps {
     searchParams: {
         category?: string;
         tag?: string | string[]; // Can be string or array
         size?: string | string[]; // Can be string or array
+    };
+}
+
+export async function generateMetadata({ searchParams }: ProductsPageProps): Promise<Metadata> {
+    const categoryId = searchParams.category;
+    const categoryDef = PRODUCT_CATEGORIES.find((c) => c.id === categoryId);
+    const hasFacetFilters = Boolean(searchParams.tag || searchParams.size);
+
+    const title = categoryDef
+        ? `${categoryDef.label} Wholesale Bundles in Tirupur`
+        : 'All Wholesale Clothing Products in Tirupur';
+
+    const description = categoryDef
+        ? `Buy factory-direct ${categoryDef.label.toLowerCase()} wholesale bundles from ORCHID HUB Tiruppur. Bulk pricing, GST tax invoices, and fast Pan-India delivery.`
+        : 'Browse wholesale clothing bundles from ORCHID HUB Tirupur. Newborn wear, boys & girls co-ords, frocks, women\'s & men\'s apparel at factory rates.';
+
+    const canonical = categoryDef ? `/products?category=${categoryDef.id}` : '/products';
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical,
+        },
+        robots: {
+            index: !hasFacetFilters,
+            follow: true,
+        },
     };
 }
 

@@ -7,7 +7,6 @@ import { AuthProvider } from '@/components/providers/AuthProvider';
 import { ToastProvider } from '@/context/ToastContext';
 import { GoogleTagManager } from '@/components/analytics/GoogleTagManager';
 import { MetaPixel } from '@/components/analytics/MetaPixel';
-import Script from 'next/script';
 
 const inter = Inter({
     subsets: ['latin'],
@@ -24,46 +23,49 @@ const outfit = Outfit({
 export const metadata: Metadata = {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
     title: {
-        default: 'ORCHID Wholesale Clothing | B2B Apparel Tirupur',
-        template: '%s | ORCHID Wholesale',
+        default: 'ORCHID HUB | Best Wholesale Clothing Shop & Garments Supplier in Tirupur',
+        template: '%s | ORCHID Wholesale Tirupur',
     },
-    description: 'Wholesale clothing supplier in Tirupur. Baby wear, kids clothing, women\'s apparel with bundle pricing for retailers. GST included. Minimum order quantities apply.',
+    description:
+        'ORCHID HUB — Leading wholesale clothing shop & garment manufacturer in Tirupur, Tamil Nadu. Buy direct factory bundles for newborn wear (3M-18M), boys & girls co-ords, frocks, women\'s & men\'s apparel with GST invoices.',
     keywords: [
+        'best clothing shop in Tiruppur',
         'wholesale clothing Tirupur',
+        'Tiruppur garments wholesale',
+        'Tirupur wholesale garment manufacturers',
         'B2B apparel India',
-        'wholesale baby clothes',
-        'kids wear wholesale',
+        'wholesale baby clothes Tirupur',
+        'kids co-ords wholesale',
+        'wholesale frocks Tiruppur',
         'women clothing wholesale',
-        'bulk clothing supplier',
-        'Tirupur garments wholesale',
-        'newborn clothes wholesale',
-        'girls clothing wholesale',
-        'boys wear wholesale',
+        'men apparel wholesale Tirupur',
     ],
-    authors: [{ name: 'ORCHID' }],
-    creator: 'ORCHID',
-    publisher: 'ORCHID',
+    authors: [{ name: 'ORCHID HUB' }],
+    creator: 'ORCHID HUB',
+    publisher: 'ORCHID HUB',
     openGraph: {
         type: 'website',
         locale: 'en_IN',
         url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
-        siteName: 'ORCHID Wholesale Clothing',
-        title: 'ORCHID Wholesale | B2B Apparel Supplier Tirupur',
-        description: 'Wholesale baby wear, kids clothing, and women\'s apparel from Tirupur. Bundle pricing for retailers.',
+        siteName: 'ORCHID HUB Wholesale Clothing',
+        title: 'ORCHID HUB | Best Wholesale Clothing Supplier in Tirupur',
+        description:
+            'Factory-direct wholesale newborn wear, kids co-ords, frocks, women\'s & men\'s clothing from Tiruppur. GST invoices & Pan-India shipping.',
         images: [
             {
-                url: '/images/og-image.png',
-                width: 1200,
-                height: 630,
-                alt: 'ORCHID Wholesale Clothing - Tirupur',
+                url: '/images/hero images/slide-1-desktop.png',
+                width: 1920,
+                height: 800,
+                alt: 'ORCHID HUB Wholesale Clothing - Tirupur',
             },
         ],
     },
     twitter: {
         card: 'summary_large_image',
-        title: 'ORCHID Wholesale | B2 Apparel Tirupur',
-        description: 'Wholesale clothing supplier in Tirupur specializing in baby wear, kids clothing, and women\'s apparel',
-        images: ['/images/twitter-image.png'],
+        title: 'ORCHID HUB | B2B Wholesale Apparel Tirupur',
+        description:
+            'Wholesale clothing supplier in Tirupur specializing in newborn wear, kids co-ords, frocks, women\'s & men\'s apparel.',
+        images: ['/images/hero images/slide-1-desktop.png'],
     },
     robots: {
         index: true,
@@ -94,7 +96,6 @@ export default function RootLayout({
     return (
         <html lang="en" className={`${inter.variable} ${outfit.variable} overflow-x-hidden`}>
             <body className="font-body antialiased bg-white text-text-primary overflow-x-hidden w-full relative">
-                <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
                 <GoogleTagManager />
                 <MetaPixel />
                 <ToastProvider>

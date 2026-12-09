@@ -1,18 +1,15 @@
-'use client';
-
-import Script from 'next/script';
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { WholesaleProduct } from '@orchids/shared';
 
 /**
- * SEO Structured Data Components
- * Implements Schema.org markup for improved search engine visibility
+ * SEO Structured Data Components (SSR)
+ * Implements Schema.org markup rendered directly in initial HTML for 2026 crawlers.
  * @see https://developers.google.com/search/docs/appearance/structured-data
  */
 
 // ============================================================================
-// Organization Schema
+// Organization & Local Business Schema (Tirupur Wholesale Store)
 // ============================================================================
 
 export function OrganizationSchema() {
@@ -20,33 +17,70 @@ export function OrganizationSchema() {
 
     const schema = {
         '@context': 'https://schema.org',
-        '@type': 'Organization',
-        name: 'ORCHID Wholesale Clothing',
-        description: 'Wholesale clothing supplier specializing in baby wear, kids clothing, and women\'s apparel from Tirupur, Tamil Nadu',
-        url: siteUrl,
-        logo: `${siteUrl}/images/New Logo.png`,
-        address: {
-            '@type': 'PostalAddress',
-            streetAddress: 'no.3(1)2A, Sivarajan compound, appachi Nagar extension, 2nd Street, Kongu main road',
-            addressLocality: 'Tirupur',
-            postalCode: '641607',
-            addressRegion: 'Tamil Nadu',
-            addressCountry: 'IN',
-        },
-        contactPoint: {
-            '@type': 'ContactPoint',
-            telephone: '+91-7539960399',
-            contactType: 'customer service',
-            areaServed: 'IN',
-            availableLanguage: ['en', 'ta'],
-        },
-        sameAs: [
-            // Add social media URLs when available
+        '@graph': [
+            {
+                '@type': ['ClothingStore', 'WholesaleStore'],
+                '@id': `${siteUrl}/#store`,
+                name: 'ORCHID HUB - Wholesale Clothing Store Tirupur',
+                alternateName: 'ORCHID Wholesale Clothing',
+                description:
+                    'Wholesale clothing supplier and garment manufacturer in Tirupur, Tamil Nadu. Newborn wear (3M-18M), boys & girls co-ords, kids frocks, women\'s & men\'s apparel bundles with GST invoices.',
+                url: siteUrl,
+                logo: `${siteUrl}/images/New Logo.png`,
+                image: `${siteUrl}/images/hero images/slide-1-desktop.png`,
+                telephone: '+91-7539960399',
+                email: 'orchidkidswearhub@gmail.com',
+                priceRange: '₹₹',
+                currenciesAccepted: 'INR',
+                paymentAccepted: 'UPI, Net Banking, Cards, Razorpay',
+                address: {
+                    '@type': 'PostalAddress',
+                    streetAddress:
+                        'no.3(1)2A, Sivarajan compound, appachi Nagar extension, 2nd Street, Kongu main road',
+                    addressLocality: 'Tirupur',
+                    postalCode: '641607',
+                    addressRegion: 'Tamil Nadu',
+                    addressCountry: 'IN',
+                },
+                geo: {
+                    '@type': 'GeoCoordinates',
+                    latitude: 11.1085,
+                    longitude: 77.3411,
+                },
+                areaServed: [
+                    { '@type': 'City', name: 'Tirupur' },
+                    { '@type': 'City', name: 'Tiruppur' },
+                    { '@type': 'State', name: 'Tamil Nadu' },
+                    { '@type': 'Country', name: 'India' },
+                ],
+                openingHoursSpecification: [
+                    {
+                        '@type': 'OpeningHoursSpecification',
+                        dayOfWeek: [
+                            'Monday',
+                            'Tuesday',
+                            'Wednesday',
+                            'Thursday',
+                            'Friday',
+                            'Saturday',
+                        ],
+                        opens: '09:00',
+                        closes: '20:00',
+                    },
+                ],
+                contactPoint: {
+                    '@type': 'ContactPoint',
+                    telephone: '+91-7539960399',
+                    contactType: 'sales',
+                    areaServed: 'IN',
+                    availableLanguage: ['en', 'ta'],
+                },
+            },
         ],
     };
 
     return (
-        <Script
+        <script
             id="organization-schema"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -102,7 +136,7 @@ export function ProductSchema({ product }: ProductSchemaProps) {
     };
 
     return (
-        <Script
+        <script
             id="product-schema"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -161,7 +195,7 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
             </nav>
 
             {/* Structured Data */}
-            <Script
+            <script
                 id="breadcrumb-schema"
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}

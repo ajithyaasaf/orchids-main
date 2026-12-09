@@ -36,6 +36,8 @@ interface ProductPageProps {
     };
 }
 
+export const revalidate = 300;
+
 // Generate dynamic metadata for SEO
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
     try {
@@ -51,6 +53,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
         return {
             title: `${product.title} - Wholesale Bundle`,
             description: product.description || `${product.title} wholesale clothing bundle. ${product.bundleQty || 0} pieces per bundle. Bundle composition: ${Object.entries(product.bundleComposition || {}).map(([size, qty]) => `${qty} ${size}`).join(', ')}. Wholesale price: ₹${product.bundlePrice || 0}`,
+            alternates: {
+                canonical: `/product/${params.slug}`,
+            },
             keywords: [
                 product.title,
                 'wholesale clothing',

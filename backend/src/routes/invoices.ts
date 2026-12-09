@@ -14,7 +14,7 @@
 
 import express, { Response } from 'express';
 import { verifyToken, AuthRequest } from '../middleware/auth';
-import { requireAdmin } from '../middleware/roleCheck';
+import { requireStaff, requireAdmin } from '../middleware/roleCheck';
 import { getWholesaleOrderById } from '../services/wholesaleOrderService';
 import {
     canGenerateInvoice,
@@ -58,7 +58,7 @@ router.get('/:orderId', verifyToken, async (req: AuthRequest, res: Response) => 
 
         // Authorization: only the order owner or admin/superadmin can access
         const isOwner = order.userId === req.user?.uid;
-        const isAdmin = req.user?.role === 'admin' || req.user?.role === 'superadmin';
+        const isAdmin = req.user?.role === 'admin' || req.user?.role === 'superadmin' || req.user?.role === 'staff';
         if (!isOwner && !isAdmin) {
             res.status(403).json({ success: false, error: 'Access denied' });
             return;
@@ -135,7 +135,7 @@ router.get('/:orderId', verifyToken, async (req: AuthRequest, res: Response) => 
 router.get(
     '/:orderId/packing-slip',
     verifyToken,
-    requireAdmin,
+    requireStaff,
     async (req: AuthRequest, res: Response) => {
         try {
             const { orderId } = req.params;

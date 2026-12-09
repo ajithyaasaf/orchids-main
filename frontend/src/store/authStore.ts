@@ -26,7 +26,7 @@ import {
 interface AppUser {
     uid: string;
     email: string | null;
-    role: 'superadmin' | 'admin' | 'customer';
+    role: 'superadmin' | 'admin' | 'staff' | 'customer';
     name: string | null;
     addresses: SavedAddress[]; // Saved addresses
 }
@@ -35,7 +35,7 @@ interface AuthStore {
     user: AppUser | null;
     loading: boolean;
     initialized: boolean;
-    signIn: (email: string, password: string) => Promise<void>;
+    signIn: (email: string, password: string) => Promise<AppUser>;
     signUp: (email: string, password: string) => Promise<void>;
     logout: () => Promise<void>;
     initialize: () => () => void;
@@ -49,6 +49,46 @@ interface AuthStore {
     exportUserData: () => void;
 }
 
+async function resolveAppUser(firebaseUser: FirebaseUser): Promise<AppUser> {
+    let role: AppUser['role'] = 'customer';
+    let name: string | null = firebaseUser.displayName || firebaseUser.email;
+    let addresses: SavedAddress[] = [];
+
+    // 1. Check Firebase Auth custom claims first (fast, cannot be blocked by Firestore rules)
+    try {
+        const tokenResult = await firebaseUser.getIdTokenResult();
+        const claimRole = tokenResult.claims?.role as AppUser['role'] | undefined;
+        if (claimRole === 'superadmin' || claimRole === 'admin' || claimRole === 'staff' || claimRole === 'customer') {
+            role = claimRole;
+        }
+    } catch (error) {
+        console.warn('Error reading custom claims:', error);
+    }
+
+    // 2. Fetch Firestore user document (source of truth for profile, addresses, and role)
+    try {
+        const ref = doc(db, 'users', firebaseUser.uid);
+        const snap = await getDoc(ref);
+
+        if (snap.exists()) {
+            const data = snap.data();
+            role = data.role ?? role;
+            name = data.name ?? name;
+            addresses = data.addresses || [];
+        }
+    } catch (error) {
+        console.error('Error fetching user profile from Firestore:', error);
+    }
+
+    return {
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        role,
+        name,
+        addresses,
+    };
+}
+
 export const useAuthStore = create<AuthStore>((set) => ({
     user: null,
     loading: true,
@@ -56,14 +96,14 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
     signIn: async (email, password) => {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
-        // Force refresh ensures we get a fresh token with correct auth_time
+        // Force refresh ensures we get a fresh token with correct auth_time and latest custom claims
         const idToken = await userCredential.user.getIdToken(true);
         const response = await fetch('/api/auth/session', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ idToken }),
         });
-        
+
         if (!response.ok) {
             let errorMsg = 'Sign-in succeeded but session creation failed. Please try again.';
             try {
@@ -74,6 +114,11 @@ export const useAuthStore = create<AuthStore>((set) => ({
             }
             throw new Error(errorMsg);
         }
+
+        // Resolve full user (including role) before returning so login redirect never races
+        const appUser = await resolveAppUser(userCredential.user);
+        set({ user: appUser, loading: false, initialized: true });
+        return appUser;
     },
 
     signUp: async (email, password) => {
@@ -109,34 +154,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
                 return;
             }
 
-            // Fetch Firestore user document with error handling to ensure initialization always finishes
-            let role = "customer";
-            let name = firebaseUser.email;
-            let addresses: SavedAddress[] = [];
-            
-            try {
-                const ref = doc(db, "users", firebaseUser.uid);
-                const snap = await getDoc(ref);
-
-                if (snap.exists()) {
-                    const data = snap.data();
-                    role = data.role ?? "customer";
-                    name = data.name ?? firebaseUser.email;
-                    addresses = data.addresses || [];
-                }
-            } catch (error) {
-                console.error("Error fetching user profile from Firestore:", error);
-                // Fallback to customer role if Firestore fetch fails
-            }
-
-            const user: AppUser = {
-                uid: firebaseUser.uid,
-                email: firebaseUser.email,
-                role: role as any,
-                name: name,
-                addresses: addresses,
-            };
-
+            const user = await resolveAppUser(firebaseUser);
             set({ user, loading: false, initialized: true });
         });
 

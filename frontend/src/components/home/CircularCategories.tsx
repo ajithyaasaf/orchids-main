@@ -5,38 +5,41 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
-import { getCloudinaryUrl } from '@/lib/cloudinaryImage';
-
-// Category image map — Using Cloudinary public IDs for dynamic management
 const categories = [
     {
         name: 'Newborn Collection',
         href: '/products?category=newborn',
-        image: 'new_born',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION NEWBORN BADGE IMAGE - 500 × 500 px.png',
         bg: 'bg-pink-50',
     },
     {
-        name: 'Girls Wear',
-        href: '/products?category=girls',
-        image: 'girl',
+        name: 'Boys Co-ords',
+        href: '/products?category=boys&tag=co-ords',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION BOYS COARDS BADGE IMAGE - 500 × 500 px.png',
+        bg: 'bg-sky-50',
+    },
+    {
+        name: 'Girls Co-ords',
+        href: '/products?category=girls&tag=co-ords',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION GIRLS COARDS BADGE IMAGE - 500 × 500 px.png',
         bg: 'bg-rose-50',
     },
     {
         name: 'Boys Wear',
         href: '/products?category=boys',
-        image: 'boy',
-        bg: 'bg-sky-50',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION BOYS BADGE IMAGE - 500 × 500 px.png',
+        bg: 'bg-blue-50',
     },
     {
         name: "Women's Apparel",
         href: '/products?category=women',
-        image: 'women',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION WOMEN BADGE IMAGE - 500 × 500 px.png',
         bg: 'bg-purple-50',
     },
     {
         name: "Men's Apparel",
         href: '/products?category=mens',
-        image: 'men',
+        image: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION MEN BADGE IMAGE - 500 × 500 px.png',
         bg: 'bg-slate-50',
     },
 ];
@@ -59,7 +62,7 @@ export function CircularCategories() {
                                 className={`relative w-24 h-24 md:w-32 md:h-32 xl:w-40 xl:h-40 rounded-full overflow-hidden shadow-sm border-[3px] border-transparent group-hover:border-primary group-hover:shadow-md transition-all duration-300 ${category.bg}`}
                             >
                                 <Image
-                                    src={getCloudinaryUrl(category.image, { width: 320 })}
+                                    src={category.image}
                                     alt={category.name}
                                     width={160}
                                     height={160}

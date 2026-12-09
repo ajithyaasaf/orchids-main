@@ -8,6 +8,7 @@ import { ConfirmModal } from '@/components/ui/ConfirmModal';
 import { useToast } from '@/context/ToastContext';
 import { RefreshCw, Plus } from 'lucide-react';
 import { TableRowSkeleton } from '@/components/ui/Skeleton';
+import { useAuthStore } from '@/store/authStore';
 
 /**
  * Admin Product List Page Content
@@ -18,6 +19,8 @@ function AdminProductListContent() {
     const searchParams = useSearchParams();
     const refreshKey = searchParams.get('refresh');
     const { showToast } = useToast();
+    const { user } = useAuthStore();
+    const canManageProducts = user?.role === 'admin' || user?.role === 'superadmin';
     const [products, setProducts] = useState<WholesaleProduct[]>([]);
     const [loading, setLoading] = useState(true);
     const [refreshing, setRefreshing] = useState(false);
@@ -122,7 +125,7 @@ function AdminProductListContent() {
                         <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-primary' : ''}`} />
                         <span className="hidden sm:inline">{refreshing ? 'Refreshing...' : 'Refresh'}</span>
                     </button>
-                    {(!loading && products.length > 0) && (
+                    {(!loading && products.length > 0 && canManageProducts) && (
                         <button
                             onClick={() => router.push('/admin/wholesale/products/new')}
                             className="px-6 py-2.5 bg-primary text-white rounded-xl font-semibold hover:bg-primary-dark transition-all shadow-sm shadow-primary/20 hover:shadow-md flex items-center gap-2 text-sm"
@@ -188,10 +191,23 @@ function AdminProductListContent() {
                                 .map((product) => (
                                 <tr key={product.id} className="hover:bg-gray-50/50 transition-colors">
                                     <td className="px-6 py-4">
-                                        <div>
-                                            <div className="font-semibold text-text-primary">{product.title}</div>
-                                            <div className="text-sm text-text-secondary">
-                                                {product.category}
+                                        <div className="flex items-center gap-3">
+                                            {product.images?.[0] ? (
+                                                <img
+                                                    src={product.images[0]}
+                                                    alt={product.title}
+                                                    className="w-12 h-12 rounded-lg object-cover bg-gray-100 border border-gray-200 flex-shrink-0"
+                                                />
+                                            ) : (
+                                                <div className="w-12 h-12 rounded-lg bg-gray-100 border border-gray-200 flex-shrink-0 flex items-center justify-center text-xs text-gray-400">
+                                                    No img
+                                                </div>
+                                            )}
+                                            <div>
+                                                <div className="font-semibold text-text-primary">{product.title}</div>
+                                                <div className="text-sm text-text-secondary">
+                                                    {product.category}
+                                                </div>
                                             </div>
                                         </div>
                                     </td>
@@ -256,28 +272,32 @@ function AdminProductListContent() {
                                         )}
                                     </td>
                                     <td className="px-6 py-4">
-                                        <div className="flex gap-4">
-                                            <button
-                                                onClick={() =>
-                                                    router.push(
-                                                        `/admin/wholesale/products/${product.id}/edit`
-                                                    )
-                                                }
-                                                className="text-indigo-600 hover:text-indigo-800 font-bold text-sm transition-colors"
-                                            >
-                                                Edit
-                                            </button>
-                                            {!product.isLocked && (product.reservedBundles ?? 0) === 0 && (
+                                        {canManageProducts ? (
+                                            <div className="flex gap-4">
                                                 <button
                                                     onClick={() =>
-                                                        handleDelete(product.id, product.title)
+                                                        router.push(
+                                                            `/admin/wholesale/products/${product.id}/edit`
+                                                        )
                                                     }
-                                                    className="text-red-600 hover:text-red-800 font-medium text-sm transition-colors"
+                                                    className="text-indigo-600 hover:text-indigo-800 font-bold text-sm transition-colors"
                                                 >
-                                                    Delete
+                                                    Edit
                                                 </button>
-                                            )}
-                                        </div>
+                                                {!product.isLocked && (product.reservedBundles ?? 0) === 0 && (
+                                                    <button
+                                                        onClick={() =>
+                                                            handleDelete(product.id, product.title)
+                                                        }
+                                                        className="text-red-600 hover:text-red-800 font-medium text-sm transition-colors"
+                                                    >
+                                                        Delete
+                                                    </button>
+                                                )}
+                                            </div>
+                                        ) : (
+                                            <span className="text-xs text-gray-400">View only</span>
+                                        )}
                                     </td>
                                 </tr>
                             ))}

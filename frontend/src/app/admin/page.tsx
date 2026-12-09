@@ -7,8 +7,11 @@ import Link from 'next/link';
 import type { DashboardAnalytics } from '@orchids/shared';
 
 import { StatCardSkeleton } from '@/components/ui/Skeleton';
+import { useAuthStore } from '@/store/authStore';
 
 export default function AdminDashboard() {
+    const { user } = useAuthStore();
+    const canManageProducts = user?.role === 'admin' || user?.role === 'superadmin';
     const [stats, setStats] = useState({
         totalProducts: 0,
         totalOrders: 0,
@@ -126,15 +129,17 @@ export default function AdminDashboard() {
                     <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-gray-900">Dashboard</h1>
                     <p className="text-sm text-gray-500 mt-1">Welcome back. Here's what's happening today.</p>
                 </div>
-                <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <Link
-                        href="/admin/wholesale/products/new"
-                        className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-semibold transition-all shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/30 w-full sm:w-auto"
-                    >
-                        <Plus className="w-5 h-5" />
-                        <span>Add Product</span>
-                    </Link>
-                </div>
+                {canManageProducts && (
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <Link
+                            href="/admin/wholesale/products/new"
+                            className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-full font-semibold transition-all shadow-sm shadow-primary/20 hover:shadow-md hover:shadow-primary/30 w-full sm:w-auto"
+                        >
+                            <Plus className="w-5 h-5" />
+                            <span>Add Product</span>
+                        </Link>
+                    </div>
+                )}
             </div>
 
             {loading ? (

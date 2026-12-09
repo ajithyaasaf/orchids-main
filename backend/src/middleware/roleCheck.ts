@@ -3,7 +3,7 @@ import { AuthRequest } from './auth';
 import { auth } from '../config/firebase';
 import logger from '../utils/logger';
 
-type AllowedRole = 'superadmin' | 'admin' | 'customer';
+type AllowedRole = 'superadmin' | 'admin' | 'staff' | 'customer';
 
 /**
  * Middleware to check if user has required role
@@ -78,6 +78,11 @@ export const requireRole = (allowedRoles: AllowedRole[]) => {
         next();
     };
 };
+
+/**
+ * Convenience middleware for staff-level operational access (staff + admin + superadmin)
+ */
+export const requireStaff = requireRole(['staff', 'admin', 'superadmin']);
 
 /**
  * Convenience middleware for admin access (admin + superadmin)

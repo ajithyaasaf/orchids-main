@@ -69,7 +69,7 @@ function LoginForm() {
                 // Now safe to redirect
                 if (redirectPath) {
                     window.location.href = redirectPath;
-                } else if (user.role === 'superadmin' || user.role === 'admin') {
+                } else if (user.role === 'superadmin' || user.role === 'admin' || user.role === 'staff') {
                     window.location.href = '/admin';
                 } else {
                     window.location.href = '/profile';
@@ -90,17 +90,13 @@ function LoginForm() {
         setLoading(true);
 
         try {
-            await signIn(formData.email, formData.password);
-            
-            // Re-fetch user from store to get updated role
-            const user = useAuthStore.getState().user;
-            
-            // Manual redirect ONLY after successful backend session creation
-            // We use window.location.href instead of router.replace to bypass Next.js Router Cache
-            // which might have cached a previous middleware redirect from unauthenticated attempts.
+            const loggedInUser = await signIn(formData.email, formData.password);
+            const user = loggedInUser || useAuthStore.getState().user;
+
+            // Manual redirect ONLY after successful backend session creation & role resolution
             if (redirectPath) {
                 window.location.href = redirectPath;
-            } else if (user?.role === 'superadmin' || user?.role === 'admin') {
+            } else if (user?.role === 'superadmin' || user?.role === 'admin' || user?.role === 'staff') {
                 window.location.href = '/admin';
             } else {
                 window.location.href = '/profile';

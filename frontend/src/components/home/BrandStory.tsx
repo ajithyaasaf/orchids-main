@@ -30,7 +30,7 @@ export function BrandStory() {
                             className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden shadow-2xl"
                         >
                             <Image
-                                src="/images/Brand story image/Brand Story.jpg"
+                                src="/images/Brand story image/Brand-story1.jpeg"
                                 alt="ORCHID - Premium Export Quality Clothing from Tirupur"
                                 fill
                                 className="object-cover"

@@ -62,8 +62,8 @@ export default async function HomePage() {
                         {/* Desktop Image (Hidden on mobile) */}
                         <div className="hidden md:block absolute inset-0">
                             <Image
-                                src="/images/hero images/3.png"
-                                alt="ORCHID Wholesale Clothing - Premium Apparel from Tirupur"
+                                src="/images/hero images/slide-1-desktop.png"
+                                alt="ORCHID Wholesale Clothing - Red Striped Frock Collection"
                                 fill
                                 className="object-cover"
                                 priority
@@ -73,8 +73,8 @@ export default async function HomePage() {
                         {/* Mobile Image (Visible on mobile only) */}
                         <div className="block md:hidden absolute inset-0">
                             <Image
-                                src="/images/hero images/3.png"
-                                alt="ORCHID Wholesale Clothing - Mobile Collection"
+                                src="/images/hero images/slide-1-mobile.png"
+                                alt="ORCHID Wholesale Clothing - Red Striped Frock Mobile Collection"
                                 fill
                                 className="object-cover"
                                 priority
@@ -87,7 +87,16 @@ export default async function HomePage() {
                 {/* Section 2: Circular Categories Navigation */}
                 <CircularCategories />
 
-                {/* Section 3: Value Propositions Grid (Moved up for immediate trust) */}
+                {/* Section 3: Trending Wholesale Bundles (Interactive Carousel) */}
+                {featuredProducts.length > 0 && (
+                    <ProductCarousel
+                        products={featuredProducts}
+                        title="Trending Wholesale Bundles"
+                        subtitle="High-margin products picked for this season"
+                    />
+                )}
+
+                {/* Section 4: Value Propositions Grid */}
                 <section className="section bg-slate-50 border-b border-gray-100">
                     <div className="container-custom">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -133,15 +142,6 @@ export default async function HomePage() {
 
                 {/* Section 5: The "Tirupur Advantage" / Brand Story */}
                 <BrandStory />
-
-                {/* Section 6: Trending Wholesale Bundles (Interactive Carousel) */}
-                {featuredProducts.length > 0 && (
-                    <ProductCarousel
-                        products={featuredProducts}
-                        title="Trending Wholesale Bundles"
-                        subtitle="High-margin products picked for this season"
-                    />
-                )}
 
                 {/* Section 7: More Collections to Explore (Arched Carousel) */}
                 <ArchedCollections />

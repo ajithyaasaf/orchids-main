@@ -1,5 +1,5 @@
 // User and Authentication Types
-export type UserRole = 'superadmin' | 'admin' | 'customer';
+export type UserRole = 'superadmin' | 'admin' | 'staff' | 'customer';
 
 // Address Types (defined before User to avoid forward reference)
 export interface Address {

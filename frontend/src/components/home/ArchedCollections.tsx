@@ -93,21 +93,16 @@ export function ArchedCollections() {
                                     >
                                         {/* Arched Image Container */}
                                         <div
-                                            className="relative w-full aspect-[3/4] rounded-t-full overflow-hidden mb-6 flex justify-center items-end"
+                                            className="relative w-full aspect-[3/4] rounded-t-full overflow-hidden mb-6"
                                             style={{ backgroundColor: collection.bg }}
                                         >
-                                            {/* Decorative arch outline */}
-                                            <div className="absolute inset-x-2 top-2 bottom-0 border-t border-l border-r border-white/60 rounded-t-full pointer-events-none z-10" />
-
-                                            <div className="relative w-[90%] h-[95%] z-20">
-                                                <Image
-                                                    src={getCloudinaryUrl(collection.image, { width: 600 })}
-                                                    alt={collection.title}
-                                                    fill
-                                                    className="object-cover object-bottom transition-transform duration-700 group-hover:scale-105"
-                                                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                                                />
-                                            </div>
+                                            <Image
+                                                src={getCloudinaryUrl(collection.image, { width: 600 })}
+                                                alt={collection.title}
+                                                fill
+                                                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                                                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                            />
                                         </div>
 
                                         {/* Title and Arrow */}

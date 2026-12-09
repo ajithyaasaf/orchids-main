@@ -79,6 +79,11 @@ export const metadata: Metadata = {
     verification: {
         google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
     },
+    icons: {
+        icon: '/images/Favicon.png',
+        shortcut: '/images/Favicon.png',
+        apple: '/images/Favicon.png',
+    },
 };
 
 export default function RootLayout({

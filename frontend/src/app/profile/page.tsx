@@ -52,7 +52,10 @@ export default function ProfilePage() {
             setCurrentPage(1);
         } catch (error: any) {
             console.error('Failed to load orders:', error);
-            setOrdersError(error.message || 'Failed to load orders.');
+            const msg = error?.message === 'Failed to fetch'
+                ? 'Unable to connect to the server. Please make sure the backend is running and try again.'
+                : (error?.message || 'Unable to load orders right now.');
+            setOrdersError(msg);
         } finally {
             setLoading(false);
         }
@@ -116,7 +119,9 @@ export default function ProfilePage() {
                                 <User className="w-10 h-10 text-primary" />
                             </div>
                             <h2 className="text-xl font-bold text-text-primary">{user.email}</h2>
-                            <p className="text-text-secondary text-sm mt-1">Customer</p>
+                            <p className="text-text-secondary text-sm mt-1 capitalize">
+                                {user.role === 'staff' ? 'Warehouse Staff' : user.role}
+                            </p>
                         </div>
 
                         <div className="space-y-2">
@@ -429,14 +434,14 @@ export default function ProfilePage() {
                                     </div>
                                 )}
                             </>
-                        ) : (
+                        ) : !ordersError ? (
                                 <div className="bg-white rounded-xl shadow-soft p-12 text-center">
                                     <Package className="w-16 h-16 text-gray-300 mx-auto mb-4" />
                                     <h3 className="text-xl font-semibold text-text-primary mb-2">No orders yet</h3>
                                     <p className="text-text-secondary mb-6">Start shopping to see your orders here!</p>
                                     <Button onClick={() => router.push('/')}>Start Shopping</Button>
                                 </div>
-                            )}
+                            ) : null}
                         </div>
                     )}
                 </div>

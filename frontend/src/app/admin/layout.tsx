@@ -24,7 +24,7 @@ const navGroups = [
         items: [
             { href: '/admin/wholesale/orders', label: 'Orders', icon: ShoppingBag },
             { href: '/admin/wholesale/products', label: 'Products', icon: Package },
-            { href: '/admin/customers', label: 'Customers', icon: Users },
+            { href: '/admin/customers', label: 'Customers', icon: Users, adminOnly: true },
         ]
     },
     {
@@ -65,7 +65,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             return;
         }
 
-        if (hasMounted && initialized && user && user.role !== 'admin' && user.role !== 'superadmin') {
+        if (hasMounted && initialized && user && user.role !== 'admin' && user.role !== 'superadmin' && user.role !== 'staff') {
             showToast('Access denied. Admin privileges required.', 'error');
             window.location.replace('/');
         }
@@ -82,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
     // If fully loaded and still not authorized, we'll let the useEffect handle the redirect
     // but we don't want to show the admin UI during that brief moment.
-    const isAuthorized = user && (user.role === 'admin' || user.role === 'superadmin');
+    const isAuthorized = user && (user.role === 'admin' || user.role === 'superadmin' || user.role === 'staff');
 
     // Dynamic Retail Store URL: localhost:3001 in local development, https://orchid-retail-frontend.vercel.app/admin in Vercel/production
     const retailAdminUrl =
@@ -164,6 +164,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                                 {navGroups.map((group) => {
                                     const visibleItems = group.items.filter(item => {
                                         if (item.superadminOnly && user?.role !== 'superadmin') {
+                                            return false;
+                                        }
+                                        if ((item as any).adminOnly && user?.role === 'staff') {
                                             return false;
                                         }
                                         return true;

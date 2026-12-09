@@ -1,6 +1,6 @@
 import express from 'express';
 import { verifyToken, AuthRequest, requireOwnerOrAdmin } from '../middleware/auth';
-import { requireAdmin, requireSuperAdmin } from '../middleware/roleCheck';
+import { requireStaff, requireAdmin, requireSuperAdmin } from '../middleware/roleCheck';
 import { collections } from '../config/firebase';
 import { WholesaleOrder } from '@orchids/shared';
 import admin from 'firebase-admin';
@@ -75,7 +75,7 @@ router.post('/', verifyToken, async (req: AuthRequest, res, next) => {
  * PATCH /api/wholesale/orders/:id/status
  * Update order status with enforced transitions
  */
-router.patch('/:id/status', verifyToken, requireAdmin, async (req, res, next) => {
+router.patch('/:id/status', verifyToken, requireStaff, async (req, res, next) => {
     try {
         const { orderStatus, notes } = req.body;
         const orderId = req.params.id;
@@ -264,7 +264,7 @@ router.patch('/:id/discount', verifyToken, requireAdmin, async (req, res, next) 
  * PATCH /api/wholesale/orders/:id/tracking
  * Add shipping tracking number (admin only)
  */
-router.patch('/:id/tracking', verifyToken, requireAdmin, async (req, res, next) => {
+router.patch('/:id/tracking', verifyToken, requireStaff, async (req, res, next) => {
     try {
         const { trackingNumber, courierName } = req.body;
         const orderId = req.params.id;
@@ -297,7 +297,7 @@ router.patch('/:id/tracking', verifyToken, requireAdmin, async (req, res, next) 
  * PATCH /api/wholesale/orders/:id/notes
  * Add admin internal note to order
  */
-router.patch('/:id/notes', verifyToken, requireAdmin, async (req, res, next) => {
+router.patch('/:id/notes', verifyToken, requireStaff, async (req, res, next) => {
     try {
         const { note } = req.body;
         const orderId = req.params.id;
@@ -328,7 +328,7 @@ router.patch('/:id/notes', verifyToken, requireAdmin, async (req, res, next) => 
  * GET /api/wholesale/orders/stats/summary
  * Get order stats for admin dashboard
  */
-router.get('/stats/summary', verifyToken, requireAdmin, async (req, res, next) => {
+router.get('/stats/summary', verifyToken, requireStaff, async (req, res, next) => {
     try {
         const analytics = await getDashboardAnalytics();
         
@@ -368,9 +368,9 @@ router.get('/:id', verifyToken, async (req: AuthRequest, res, next) => {
 
         const orderData = orderDoc.data() as WholesaleOrder;
 
-        // Authorization check: User must be order owner or have admin role
+        // Authorization check: User must be order owner or have staff/admin role
         const isOwner = orderData.userId === req.user?.uid;
-        const isAdmin = req.user?.role === 'admin' || req.user?.role === 'superadmin';
+        const isAdmin = req.user?.role === 'admin' || req.user?.role === 'superadmin' || req.user?.role === 'staff';
 
         if (!isOwner && !isAdmin) {
             return res.status(403).json({
@@ -417,7 +417,7 @@ router.get('/user/:userId', verifyToken, requireOwnerOrAdmin, async (req, res, n
  * GET /api/wholesale/orders
  * Get all orders (with optional filters) - Admin only
  */
-router.get('/', verifyToken, requireAdmin, async (req, res, next) => {
+router.get('/', verifyToken, requireStaff, async (req, res, next) => {
     try {
         const { status, limit = 50 } = req.query;
 

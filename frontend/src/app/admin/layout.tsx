@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useAuthStore } from '@/store/authStore';
 import {
     LayoutDashboard, Package, ShoppingBag, Settings, LogOut, Menu, X,
@@ -128,7 +129,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                             }`}
                     >
                         <div className="p-6 flex-shrink-0 flex items-center justify-between">
-                            <h1 className="text-2xl font-extrabold tracking-tight text-gray-900">Orchid</h1>
+                            <Link href="/admin" className="block">
+                                <Image
+                                    src="/images/New Logo.png"
+                                    alt="ORCHID Wholesale"
+                                    width={180}
+                                    height={48}
+                                    className="h-11 w-auto object-contain"
+                                    priority
+                                />
+                            </Link>
                             <button onClick={() => setSidebarOpen(false)} className="lg:hidden p-2 rounded-full hover:bg-gray-100 text-gray-500">
                                 <X className="w-5 h-5" />
                             </button>

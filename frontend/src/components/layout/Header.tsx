@@ -54,6 +54,14 @@ interface NavCategory {
  * @param activeData - Map of { categoryId → string[] of active tag values }
  * @returns Ordered list of NavCategory objects, ready to render
  */
+const MEGA_MENU_IMAGES: Record<string, string> = {
+    newborn: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION NEWBORN BADGE IMAGE - 500 × 500 px.png',
+    girls: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION GIRLS COARDS BADGE IMAGE - 500 × 500 px.png',
+    boys: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION BOYS BADGE IMAGE - 500 × 500 px.png',
+    women: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION WOMEN BADGE IMAGE - 500 × 500 px.png',
+    mens: '/images/more collection to explore/new images/ORCHID HUB - FOR WHOLESALE CATEGORY SECTION MEN BADGE IMAGE - 500 × 500 px.png',
+};
+
 function buildNavigation(activeData: Record<string, string[]>): NavCategory[] {
     const nav: NavCategory[] = [];
 
@@ -253,15 +261,29 @@ export const Header: React.FC = () => {
                                     >
                                         <div className="container-custom py-8">
                                             <div className="grid grid-cols-4 gap-8">
-                                                {/* Featured placeholder */}
-                                                <div className="col-span-1 relative h-64 rounded-xl overflow-hidden hidden lg:block">
-                                                    <div className="absolute inset-0 bg-gray-100 flex items-center justify-center text-gray-400">
-                                                        <span>{category.name} Collection</span>
-                                                    </div>
-                                                    <div className="absolute bottom-4 left-4 text-gray-900 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold">
+                                                {/* Featured Category Image */}
+                                                <Link
+                                                    href={category.href}
+                                                    onClick={() => setActiveMegaMenu(null)}
+                                                    className="col-span-1 relative h-64 rounded-xl overflow-hidden hidden lg:block bg-gray-100 group/img"
+                                                >
+                                                    {MEGA_MENU_IMAGES[category.id] ? (
+                                                        <Image
+                                                            src={MEGA_MENU_IMAGES[category.id]}
+                                                            alt={`${category.name} Collection`}
+                                                            fill
+                                                            className="object-cover group-hover/img:scale-105 transition-transform duration-300"
+                                                            sizes="256px"
+                                                        />
+                                                    ) : (
+                                                        <div className="absolute inset-0 bg-gray-100 flex items-center justify-center text-gray-400">
+                                                            <span>{category.name} Collection</span>
+                                                        </div>
+                                                    )}
+                                                    <div className="absolute bottom-4 left-4 text-gray-900 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold shadow-sm">
                                                         New Arrivals
                                                     </div>
-                                                </div>
+                                                </Link>
 
                                                 {/* Active subcategories */}
                                                 {category.sections.map((section) => (

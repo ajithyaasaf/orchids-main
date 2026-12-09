@@ -61,8 +61,9 @@ export function CircularCategories() {
                                 <Image
                                     src={getCloudinaryUrl(category.image, { width: 320 })}
                                     alt={category.name}
-                                    fill
-                                    className="object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out"
+                                    width={160}
+                                    height={160}
+                                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 ease-in-out"
                                     sizes="(max-width: 768px) 96px, (max-width: 1280px) 128px, 160px"
                                 />
                                 {/* Subtle overlay */}

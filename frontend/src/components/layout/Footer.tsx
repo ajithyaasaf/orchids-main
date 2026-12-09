@@ -41,10 +41,11 @@ export const Footer: React.FC = () => {
                     <div>
                         <h4 className="text-white font-semibold mb-4">Categories</h4>
                         <ul className="space-y-2 text-sm">
-                            <li><Link href="/category/newborn" className="hover:text-primary transition">Newborn Collection</Link></li>
-                            <li><Link href="/category/girls" className="hover:text-primary transition">Girls Wear</Link></li>
-                            <li><Link href="/category/boys" className="hover:text-primary transition">Boys Wear</Link></li>
-                            <li><Link href="/category/women" className="hover:text-primary transition">Women's Apparel</Link></li>
+                            <li><Link href="/products?category=newborn" className="hover:text-primary transition">Newborn Collection</Link></li>
+                            <li><Link href="/products?category=girls" className="hover:text-primary transition">Girls Wear</Link></li>
+                            <li><Link href="/products?category=boys" className="hover:text-primary transition">Boys Wear</Link></li>
+                            <li><Link href="/products?category=women" className="hover:text-primary transition">Women's Apparel</Link></li>
+                            <li><Link href="/products?category=mens" className="hover:text-primary transition">Men's Apparel</Link></li>
                         </ul>
                     </div>
 

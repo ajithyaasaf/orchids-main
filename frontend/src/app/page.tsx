@@ -55,7 +55,10 @@ export default async function HomePage() {
             <div className="overflow-hidden">
                 {/* Section 1: Responsive Hero Section */}
                 <section className="relative w-full">
-                    <div className="relative w-full aspect-[1080/1350] md:aspect-[1920/800]">
+                    <div
+                        className="relative w-full aspect-[1080/1350] md:aspect-[1920/800] overflow-hidden"
+                        style={{ position: 'relative' }}
+                    >
                         {/* Desktop Image (Hidden on mobile) */}
                         <div className="hidden md:block absolute inset-0">
                             <Image

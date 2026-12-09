@@ -51,8 +51,12 @@ export const SIZE_GROUPS: Record<SizingType, SizeGroup> = {
     kids_age: {
         type: 'kids_age',
         dimensionLabel: 'Age Range',
-        sizes: ['2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y', '7-8Y', '8-9Y', '9-10Y'],
+        sizes: ['1-2Y', '2-3Y', '3-4Y', '4-5Y', '5-6Y', '6-7Y', '7-8Y', '8-9Y', '9-10Y'],
         presets: [
+            {
+                label: '6-age Even (1-7Y)',
+                composition: { '1-2Y': 4, '2-3Y': 4, '3-4Y': 3, '4-5Y': 3, '5-6Y': 3, '6-7Y': 3 },
+            },
             {
                 label: '4-age Even (2-5Y)',
                 composition: { '2-3Y': 5, '3-4Y': 5, '4-5Y': 5, '5-6Y': 5 },
@@ -66,6 +70,10 @@ export const SIZE_GROUPS: Record<SizingType, SizeGroup> = {
                 composition: { '2-3Y': 4, '3-4Y': 4, '4-5Y': 4, '5-6Y': 4, '6-7Y': 4, '7-8Y': 4 },
             },
             {
+                label: '9-age Even (1-10Y)',
+                composition: { '1-2Y': 2, '2-3Y': 2, '3-4Y': 2, '4-5Y': 2, '5-6Y': 2, '6-7Y': 3, '7-8Y': 3, '8-9Y': 2, '9-10Y': 2 },
+            },
+            {
                 label: '8-age Even (2-10Y)',
                 composition: { '2-3Y': 2, '3-4Y': 3, '4-5Y': 3, '5-6Y': 3, '6-7Y': 3, '7-8Y': 3, '8-9Y': 2, '9-10Y': 1 },
             },
@@ -74,8 +82,10 @@ export const SIZE_GROUPS: Record<SizingType, SizeGroup> = {
     newborn_age: {
         type: 'newborn_age',
         dimensionLabel: 'Age (Months)',
-        sizes: ['0-3M', '3-6M', '6-9M', '9-12M'],
+        sizes: ['0-3M', '3-6M', '6-9M', '9-12M', '12-18M'],
         presets: [
+            { label: '3-18M Even (4-split)', composition: { '3-6M': 5, '6-9M': 5, '9-12M': 5, '12-18M': 5 } },
+            { label: 'Full 0-18M (5-split)', composition: { '0-3M': 4, '3-6M': 4, '6-9M': 4, '9-12M': 4, '12-18M': 4 } },
             { label: 'Even 4-split', composition: { '0-3M': 5, '3-6M': 5, '6-9M': 5, '9-12M': 5 } },
             { label: 'Growth Curve', composition: { '0-3M': 3, '3-6M': 6, '6-9M': 7, '9-12M': 4 } },
         ],
@@ -181,6 +191,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
         defaultHsn: '6104', // HSN 6104 — Girls' garments, knitted or crocheted
         subcategories: [
             { label: 'Frocks & Dresses', value: 'frocks' },
+            { label: 'Co-ords', value: 'co-ords' },
             { label: 'T-Shirts & Tops', value: 't-shirts' },
             { label: 'Sets & Combos', value: 'sets' },
             { label: 'Leggings', value: 'leggings' },
@@ -201,6 +212,7 @@ export const PRODUCT_CATEGORIES: CategoryDefinition[] = [
         sizingType: 'kids_age',
         defaultHsn: '6103', // HSN 6103 — Boys' garments, knitted or crocheted
         subcategories: [
+            { label: 'Co-ords', value: 'co-ords' },
             { label: 'T-Shirts', value: 't-shirts' },
             { label: 'Shirts', value: 'shirts' },
             { label: 'Sets', value: 'sets' },

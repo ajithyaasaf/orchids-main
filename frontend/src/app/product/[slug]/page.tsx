@@ -152,13 +152,13 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <main key={params.slug} className="min-h-screen bg-gray-50/50">
                 <div className="container mx-auto px-6 py-12 max-w-7xl">
                     {/* SEO: Breadcrumb Navigation */}
-                    <div className="mb-6 flex items-center justify-between">
+                    <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <Breadcrumbs items={breadcrumbItems} />
                         <Link
                             href={`/products?category=${product.category}`}
-                            className="text-sm font-bold text-gray-500 hover:text-primary flex items-center gap-1 transition-colors"
+                            className="text-sm font-bold text-gray-500 hover:text-primary flex items-center gap-1 transition-colors whitespace-nowrap self-start sm:self-auto"
                         >
-                            <ArrowLeft className="w-4 h-4" />
+                            <ArrowLeft className="w-4 h-4 flex-shrink-0" />
                             Back to {product.category}
                         </Link>
                     </div>

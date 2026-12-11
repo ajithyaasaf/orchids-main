@@ -174,11 +174,11 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
     return (
         <>
             {/* Visual Breadcrumbs */}
-            <nav aria-label="Breadcrumb" className="mb-6">
-                <ol className="flex items-center space-x-2 text-sm text-gray-600">
+            <nav aria-label="Breadcrumb" className="mb-2 sm:mb-0">
+                <ol className="flex flex-wrap items-center gap-y-1 text-xs sm:text-sm text-gray-600">
                     {items.map((item, index) => (
                         <li key={index} className="flex items-center">
-                            {index > 0 && <ChevronRight className="w-4 h-4 mx-2 text-gray-400" />}
+                            {index > 0 && <ChevronRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 mx-1.5 sm:mx-2 text-gray-400 flex-shrink-0" />}
                             {index === items.length - 1 ? (
                                 <span className="font-semibold text-gray-900">{item.name}</span>
                             ) : (

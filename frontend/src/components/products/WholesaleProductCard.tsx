@@ -88,14 +88,14 @@ export const WholesaleProductCard: React.FC<WholesaleProductCardProps> = ({
             onMouseLeave={stopSlideshow}
         >
             {/* ── Image Container ────────────────────────────────── */}
-            <div className="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-4 border border-gray-100">
+            <div className="relative aspect-[3/4] bg-gray-100 rounded-xl overflow-hidden mb-2.5 sm:mb-4 border border-gray-100">
                 {currentImageSrc ? (
                     <Image
                         src={currentImageSrc}
                         alt={`${product.title} - wholesale clothing bundle`}
                         fill
                         className="object-cover transition-opacity duration-300 ease-in-out"
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                         priority={priority}
                     />
                 ) : (
@@ -139,13 +139,13 @@ export const WholesaleProductCard: React.FC<WholesaleProductCardProps> = ({
             {/* ── Content ────────────────────────────────────────── */}
             <div className="flex flex-col flex-1">
                 {/* Category & badges */}
-                <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary truncate mr-2">
+                <div className="flex flex-wrap items-center justify-between gap-1 mb-1.5 sm:mb-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary truncate">
                         {product.category || 'Wholesale'}
                     </span>
-                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <div className="flex items-center gap-1 flex-shrink-0">
                         {isAssortedMix && (
-                            <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-medium text-violet-600 bg-violet-50 px-1.5 py-0.5 rounded border border-violet-100">
+                            <div className="hidden sm:flex items-center gap-1 text-[10px] font-medium text-violet-600 bg-violet-50 px-1.5 py-0.5 rounded border border-violet-100">
                                 <Layers className="w-3 h-3" />
                                 <span>Mix Design</span>
                             </div>
@@ -158,25 +158,25 @@ export const WholesaleProductCard: React.FC<WholesaleProductCardProps> = ({
                 </div>
 
                 {/* Title */}
-                <h3 className="text-sm font-medium text-gray-900 leading-snug line-clamp-2 mb-3 group-hover:text-primary transition-colors min-h-[2.5rem]">
+                <h3 className="text-xs sm:text-sm font-medium text-gray-900 leading-snug line-clamp-2 mb-2 sm:mb-3 group-hover:text-primary transition-colors min-h-[2.25rem] sm:min-h-[2.5rem]">
                     {product.title}
                 </h3>
 
                 {/* Price */}
-                <div className="mt-auto pt-3 border-t border-gray-100 flex items-end justify-between">
+                <div className="mt-auto pt-2 sm:pt-3 border-t border-gray-100 flex items-end justify-between gap-1">
                     <div>
-                        <div className="flex items-baseline gap-1">
-                            <span className="text-lg font-bold font-heading text-gray-900">
+                        <div className="flex items-baseline gap-1 flex-wrap">
+                            <span className="text-base sm:text-lg font-bold font-heading text-gray-900">
                                 ₹{(product.bundlePrice || 0).toLocaleString('en-IN')}
                             </span>
-                            <span className="text-xs text-gray-500">/ bundle</span>
+                            <span className="text-[10px] sm:text-xs text-gray-500">/ bundle</span>
                         </div>
-                        <p className="text-[11px] text-gray-500 font-medium">
+                        <p className="text-[10px] sm:text-[11px] text-gray-500 font-medium">
                             ₹{piecePrice} per piece
                         </p>
                     </div>
 
-                    <div className="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                    <div className="hidden sm:flex w-8 h-8 rounded-full bg-gray-50 items-center justify-center text-gray-400 group-hover:bg-primary group-hover:text-white transition-all duration-300 flex-shrink-0">
                         <ArrowRight className="w-4 h-4" />
                     </div>
                 </div>

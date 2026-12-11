@@ -102,9 +102,6 @@ export default async function HomePage() {
                         <h1 className="text-xl sm:text-2xl md:text-3xl font-heading font-bold text-text-primary tracking-tight">
                             Tirupur&apos;s Factory-Direct Wholesale Clothing Store
                         </h1>
-                        <p className="text-xs sm:text-sm text-text-secondary mt-1.5">
-                            Direct B2B garment supplier in Tiruppur — Newborn (3M–18M), Boys &amp; Girls Co-ords (1Y–7Y), Frocks (1Y–10Y), Women&apos;s &amp; Men&apos;s bundles with 5% GST Input Credit.
-                        </p>
                     </div>
                 </section>
 
